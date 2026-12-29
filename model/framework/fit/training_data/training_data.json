@@ -16,13 +16,13 @@
       "name": "tolc_activity",
       "status": "extracted",
       "file": "data/tolc_activity.csv",
-      "n_rows": 115519,
+      "n_rows": 115448,
       "n_positives": 2918,
       "label_type": "binarised",
       "label_rule": "1: growth of E. coli without TolC reduced by more than 80% at 5 uM; 0: by less than 20%",
       "cut_chosen_by": "authors",
       "n_excluded": 0,
-      "n_dropped": 0,
+      "n_dropped": 71,
       "n_unparseable_smiles": 0,
       "source": "https://eosvc-models-public.s3.eu-central-1.amazonaws.com/eos5nqn/model/framework/fit/GNEtolC.csv",
       "source_key": "columns SMILES and Activity_tolC",
@@ -30,9 +30,9 @@
       "data_license": "CC-BY-NC-ND-4.0",
       "data_license_source": "https://doi.org/10.1101/2024.09.11.612340",
       "data_license_basis": "paper-license",
-      "evidence": "December 2026 review: stored file equals GNEtolC.csv in order. Paper, Methods, for the cut. The output is the mean of 8 networks (checkpoint 20250819-093608), each trained on its own split by scaffold; the split file dataset_100k_v1.pkl is in the authors' Drive folder",
+      "evidence": "December 2026 review: the stored rows are those of GNEtolC.csv, in order, that dataset_100k_v1.pkl gives to at least one network. Paper, Methods, for the cut. The output is the mean of 8 networks (checkpoint 20250819-093608), each trained on its own split by scaffold; the split file dataset_100k_v1.pkl is in the authors' Drive folder",
       "confidence": "high",
-      "note": "The networks saw between 49% and 83% of the table each, and all but 71 rows together (counted in the split file). Compounds between the two limits are not in the file."
+      "note": "Each of the 8 networks saw between 49% and 83% of these rows, and together they saw all of them. The authors' table has 115,519 rows: 71 are in the training part of no network (split file) and are not stored. All 71 are inactive. Compounds between the two limits are not in the authors' table."
     },
     {
       "name": "hts_activity",
